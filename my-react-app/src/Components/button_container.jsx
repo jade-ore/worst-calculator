@@ -8,7 +8,7 @@ function ButtonContainer({on_clear_click, on_equal_click, on_button_click}) {
     ]
 
     const button_list = list_of_symbols.map(symb => {
-    if (symb == 'R') {
+    if (symb == 'C') {
         return <button className='calc-button' onClick={on_clear_click}>{symb}</button>
     }
     if (symb == '=') {
