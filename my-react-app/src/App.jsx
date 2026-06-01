@@ -16,18 +16,15 @@ function App() {
 
     const eval_two_numbers = (op, n1, n2) => {
         // credits to uhm.. numbers? 
-        switch (op) { /* 
-            the second number because operand 2 would be the first number
-            shfited out which is the divisor/one the gets subtracted (the 10 in 10-2)    
-            */
+        switch (op) { 
             case '+':
                 return n1 + n2
             case '-':
-                return n2 - n1
+                return n1 - n2
             case '*':
                 return n1 * n2
             case '/':
-                return n2 / n1
+                return n1 / n2
         }
     }
 
