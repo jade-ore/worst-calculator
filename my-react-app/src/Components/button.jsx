@@ -1,11 +1,11 @@
 import './components.css'
 
-function button() {
+function Button({text}) {
     return(
-    <>
-    
-    </>
+    <button className='calc-button'>
+    {text}
+    </button>
     );
 }
 
-export default button
+export default Button

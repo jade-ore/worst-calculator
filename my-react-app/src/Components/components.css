@@ -7,7 +7,6 @@
 .number-display {
     background-color: rgb(0, 0, 0);
     max-width: 300px;
-    min-height: 300px;
+    min-height: 100px;
     color:white;
-
 }
