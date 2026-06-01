@@ -1,12 +1,19 @@
 .wrapper {
-    background-color: blue;
-    max-width: 500px;
-    min-height: 400px;
+    background-color: #B54A4A;
+    max-width: 370px;
+    min-height: 506px;
+    padding: 17px;
 }
 
 .number-display {
-    background-color: rgb(0, 0, 0);
-    max-width: 300px;
-    min-height: 100px;
-    color:white;
+    background-color: #CF8138;
+    min-height: 96px;
+    color:black;
+    margin-bottom: 23px;
+}
+
+.button-container {
+    background-color: #CF8138;
+    margin-bottom: 25px;
+    min-height: 353px;
 }
