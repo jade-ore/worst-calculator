@@ -14,9 +14,44 @@ function App() {
         set_screen_text("")
     }
 
-    const eval_rpn = (numbers) => {
-        // credits to the whole country of poland
+    const eval_two_numbers = (op, n1, n2) => {
+        // credits to uhm.. numbers? 
+        switch (op) { /* 
+            the second number because operand 2 would be the first number
+            shfited out which is the divisor/one the gets subtracted (the 10 in 10-2)    
+            */
+            case '+':
+                return n1 + n2
+            case '-':
+                return n2 - n1
+            case '*':
+                return n1 * n2
+            case '/':
+                return n2 / n1
+        }
+    }
 
+    const eval_rpn = (numbers) => {
+        // credits to the whole country of dnalop (reverse poland)
+        const numbers_stack = []
+        for (const token of numbers) { 
+            
+            if (signs.includes(token)) { // is a operation
+                
+                let operator2 = numbers_stack.shift();
+                let operator1 = numbers_stack.shift();
+                numbers_stack.push(eval_two_numbers(token, operator1, operator2))            
+            } else { // its a number
+                numbers_stack.unshift(token)
+            
+            }
+        }
+        console.log(numbers_stack)
+        if (numbers_stack.length === 1 && numbers_stack[0]) {
+            return numbers_stack[0];
+        } else {
+            return "error"
+        }
     }
 
     const parse_equation = (text) => {
@@ -35,12 +70,13 @@ function App() {
 
         let last_symbol
         for (const letter of text) {
+
             if (Number.isFinite(Number(letter))) {
                 if (Number.isFinite(Number(last_symbol))) {
                     let n = return_array.pop()
                     return_array.push((n * 10) + Number(letter))
                 } else {
-                return_array.push(Number(letter))
+                    return_array.push(Number(letter))
                 }
             }
 
@@ -52,20 +88,18 @@ function App() {
                     operator_stack.unshift(letter)
                 }
             }
-            console.log(return_array)
-            console.log(operator_stack)
             last_symbol = letter
         }
         for (const operator of operator_stack) {
             return_array.push(operator)
         }
-
         return return_array
     }
 
     const on_equal_click = () => {
+        let arr = parse_equation(screen_text)
+        set_screen_text(eval_rpn(arr))
         
-        console.log(parse_equation(screen_text))
     }
 
     
