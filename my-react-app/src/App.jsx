@@ -34,17 +34,15 @@ function App() {
         for (const token of numbers) { 
             
             if (signs.includes(token)) { // is a operation
-                
                 let operator2 = numbers_stack.shift();
                 let operator1 = numbers_stack.shift();
                 numbers_stack.push(eval_two_numbers(token, operator1, operator2))            
             } else { // its a number
                 numbers_stack.unshift(token)
-            
             }
         }
         console.log(numbers_stack)
-        if (numbers_stack.length === 1 && numbers_stack[0]) {
+        if (numbers_stack.length === 1 && Number.isFinite(numbers_stack[0])) {
             return numbers_stack[0];
         } else {
             return "error"
@@ -66,18 +64,51 @@ function App() {
         console.log("\n\n")
 
         let last_symbol
+        let is_negative = false;
+        let has_decimal_part = false;
+        let decimal_points = 0;
         for (const letter of text) {
 
-            if (Number.isFinite(Number(letter))) {
+            if (letter == '.') {
+                has_decimal_part = true
+                continue
+            }
+
+            if (Number.isFinite(Number(letter))) { // is number
+
+                if (return_array.length == 0 && last_symbol == '-') {
+                    is_negative = true
+                }
+                
+                if (has_decimal_part) {
+                    decimal_points += 1
+                }
+
                 if (Number.isFinite(Number(last_symbol))) {
                     let n = return_array.pop()
                     return_array.push((n * 10) + Number(letter))
                 } else {
                     return_array.push(Number(letter))
                 }
+
             }
 
-            if (signs.includes(letter)) {
+            if (signs.includes(letter)) { // is operator
+                // operator implies number has ended
+                if (is_negative) {
+                    let n = return_array.pop()
+                    return_array.push(n * -1)
+                    is_negative = false
+                    operator_stack.shift()
+                } 
+
+                if (has_decimal_part) {
+                    let n = return_array.pop()
+                    return_array.push(n / Math.pow(10, decimal_points))
+                    has_decimal_part = false
+                    decimal_points = 0
+                }
+                
                 if (operator_precedence[letter] > operator_precedence[operator_stack.at(-1)])  {
                     operator_stack.unshift(letter)
                 } else {
@@ -85,6 +116,7 @@ function App() {
                     operator_stack.unshift(letter)
                 }
             }
+            console.log(return_array)
             last_symbol = letter
         }
         for (const operator of operator_stack) {
@@ -96,13 +128,13 @@ function App() {
     const on_equal_click = () => {
         let arr = parse_equation(screen_text)
         set_screen_text(eval_rpn(arr))
-        
     }
 
     
 
     const on_button_click = (text) => {
-        if (!signs.includes(last_character) || !signs.includes(`${text}`)){
+        // logical opposite of (last character is operator && current character is operator/point)
+        if (!signs.includes(last_character) || (!signs.includes(`${text}`))){
             set_screen_text(`${screen_text}${text}`)
             set_last_character(`${text}`)
         }

@@ -3,7 +3,7 @@ import './components.css'
 function ButtonContainer({on_clear_click, on_equal_click, on_button_click}) {
 
     const list_of_symbols = [
-        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.',
         '+', '-', '*', '/', 'C', '='
     ]
 
