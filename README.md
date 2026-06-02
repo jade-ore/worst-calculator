@@ -19,3 +19,4 @@ No code was AI generated. Many google searches were conducted and information fr
 [MDN CSS Grid Guide](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)
 [101CompuntingNet Evaluating RPN](https://www.101computing.net/reverse-polish-notation/)
 [Wikipedia article about Shunting Yard Algorithm](https://en.wikipedia.org/wiki/Shunting_yard_algorithm)
+[PedroTech Github Vite App Deployment Video](https://www.youtube.com/watch?v=hn1IkJk24ow)
