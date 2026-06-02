@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './components.css'
 
 function ButtonContainer({on_clear_click, on_equal_click, on_button_click}) {
@@ -37,6 +37,9 @@ function ButtonContainer({on_clear_click, on_equal_click, on_button_click}) {
     }
     return <button key={symb} className='calc-button' onClick={() => on_button_click(`${symb}`)}>{symb}</button>
 })
+
+    useEffect(on_mix_click, [])
+
     return(
         <div className='button-container'>
             {button_list}

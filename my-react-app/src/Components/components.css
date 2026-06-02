@@ -1,8 +1,10 @@
 .wrapper {
     background-color: #B54A4A;
     max-width: 370px;
+    min-width: 370px;
     min-height: 506px;
     padding: 17px;
+    border-radius: 10px;
 }
 
 .number-display {
@@ -10,11 +12,30 @@
     min-height: 96px;
     color:black;
     margin-bottom: 23px;
+    overflow-wrap: anywhere;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 20px;
+}
+
+.calc-button {
+    max-width: 140px;
+    min-height: 0px;
+    font-size: 30px;
+    border-radius: 10px;
+    background-color: #f0b3b3;
 }
 
 .button-container {
+    border-radius: 10px;
     background-color: #CF8138;
     margin-bottom: 25px;
     min-height: 353px;
-    
+    max-height: 353px;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+    row-gap: 5px;
+    column-gap: 5px;
 }

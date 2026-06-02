@@ -2,6 +2,7 @@ import Wrapper from "./Components/wrapper";
 import NumberDisplay from "./Components/number_display";
 import ButtonContainer from "./Components/button_container";
 import { useState } from "react";
+import './index.css'
 
 function App() {
 
@@ -142,6 +143,7 @@ function App() {
 
     return(
         <>
+        <h1 className="title">Worst Calculator Ever</h1>
             <Wrapper>
                 <NumberDisplay text={screen_text}></NumberDisplay> 
                 <ButtonContainer on_clear_click={on_clear_click}
