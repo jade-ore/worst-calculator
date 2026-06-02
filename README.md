@@ -4,6 +4,8 @@ Keep reaching a calculator because YOU are TOO LAZY to hand calculate 488242834 
 
 Introducing the Worst Calculator! Each time you click any of the buttons, or refresh the page, all the buttons get scrambled.
 
+https://jade-ore.github.io/worst-calculator/
+
 ## Notes
 This was my first full react project! It definitely could've taken a lot less time, but I'm proud of how it works. I used the Shunting Yard Algorithm (made by Dijkstra) to parse the string equations into Reverse Polish Notation (shout out to hsiloP people) and evaluated the equation based off of 101 Computing Net's guide. 
 
